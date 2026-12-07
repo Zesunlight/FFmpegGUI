@@ -34,18 +34,41 @@ Mac 原生可视化 ffmpeg 工具。拖入视频 / 音频 → 选操作 → 填�
 - AVPlayer 预览；系统不支持的格式自动生成临时预览代理（不影响输出质量）
 - 设置：ffmpeg 路径（自动探测 Homebrew / usr/local）、默认输出目录
 
-## 运行
+## 下载安装
 
-已构建好的应用：
+到 [Releases](../../releases) 页面按芯片下载对应 DMG：
+
+| 芯片 | 文件 |
+|---|---|
+| Apple Silicon（M 系列） | `FFmpegGUI-<version>-arm64.dmg` |
+| Intel | `FFmpegGUI-<version>-x86_64.dmg` |
+
+打开 DMG，把 FFmpegGUI 拖进 Applications 即可。应用未做 Apple 公证，首次打开请右键选择「打开」，或执行：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/FFmpegGUI.app
+```
+
+运行前需系统已安装 ffmpeg（`brew install ffmpeg`）。
+
+## 从源码构建
+
+仅需 Command Line Tools，无需完整 Xcode：
+
+```bash
+./Scripts/build_app.sh release arm64        # 产出 build/FFmpegGUI.app（本机原生）
+./Scripts/build_app.sh release x86_64       # Intel 版
+./Scripts/build_dmg.sh 1.0.0 arm64          # 产出 build/FFmpegGUI-1.0.0-arm64.dmg
+./Scripts/build_dmg.sh 1.0.0 x86_64         # 产出 build/FFmpegGUI-1.0.0-x86_64.dmg
+./Scripts/build_dmg.sh 1.0.0 all            # 两个包一次出齐
+```
+
+`build_dmg.sh` 会构建、ad-hoc 签名、打包压缩 DMG，并在收尾时重新挂载校验应用与签名，最后打印体积与 SHA256。
+
+本地运行已构建的应用：
 
 ```bash
 open build/FFmpegGUI.app
-```
-
-从源码构建（仅需 Command Line Tools，无需完整 Xcode）：
-
-```bash
-./Scripts/build_app.sh release   # 产出 build/FFmpegGUI.app
 ```
 
 开发调试：
