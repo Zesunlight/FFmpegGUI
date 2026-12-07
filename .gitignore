@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+*.swp
+
+# Swift Package Manager / 编译产物
+.build/
+.swiftpm/
+DerivedData/
+.build-ci/
+
+# 打包输出（由 Scripts/build_app.sh 生成）
+build/
+
+# Xcode 用户态文件
+*.xcuserstate
+xcuserdata/
+
+# 本地环境
+.env
