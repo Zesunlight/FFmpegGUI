@@ -94,3 +94,7 @@ Sources/
 
 - 本机当前的 ffmpeg 为精简构建（无 libfreetype / libass），**文字水印**与**硬字幕**会在界面中明确提示不可用；执行 `brew reinstall ffmpeg` 换回官方完整构建后自动恢复，其余功能不受影响
 - 第一版不含多轨时间轴剪辑与实时滤镜预览
+
+## 许可证
+
+[MIT](LICENSE) © 2026 一朵深渊
