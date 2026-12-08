@@ -4,6 +4,24 @@ Mac 原生可视化 ffmpeg 工具。拖入视频 / 音频 → 选操作 → 填�
 
 ![平台](https://img.shields.io/badge/macOS-14%2B-blue) ![Swift](https://img.shields.io/badge/Swift-6-orange)
 
+## 界面预览
+
+主界面：左侧选操作、中间填参数、右侧看画面，底部实时显示将要执行的 ffmpeg 命令，确认无误再点「执行」。
+
+![主界面](docs/screenshots/main.jpg)
+
+裁剪片段：预览下方双滑块选区，支持帧级精确裁剪与流复制快速裁剪两种模式。
+
+![裁剪片段](docs/screenshots/trim.jpg)
+
+视频配乐：视频与音频同时导入会自动识别角色，音频选区可试听，偏移、淡入淡出、音量、时长对齐逐项可调。
+
+![视频配乐](docs/screenshots/mix-audio.jpg)
+
+任务队列：实时进度、日志、取消，完成后可直接在 Finder 中定位或打开输出文件。
+
+![任务队列](docs/screenshots/job-queue.jpg)
+
 ## 功能
 
 **基础**
